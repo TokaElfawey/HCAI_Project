@@ -187,7 +187,7 @@ The main dashboard provides an overview of the Academic Decision Simulator.
 
 <div align="center">
 
-<img src="Screenshot/dashboard.jpg" width="900" alt="Academic Dashboard">
+<img src="Screenshot/dashboard.jpg" width="900" height="600" alt="Academic Dashboard">
 
 </div>
 
@@ -196,7 +196,7 @@ Students can generate academic draft plans and control their choices using Lock,
 
 <div align="center">
 
-<img src="Screenshot/course_planner.jpg" width="900" alt="Course Planner">
+<img src="Screenshot/course_planner.jpg" width="900" height="600" alt="Course Planner">
 
 </div>
 
@@ -205,7 +205,7 @@ The chatbot helps students understand courses, estimate workload and explore aca
 
 <div align="center">
 
-<img src="Screenshot/chatbot.jpg" width="900" alt="Academic Assistant Chatbot">
+<img src="Screenshot/chatbot.jpg" width="900" height="600" alt="Academic Assistant Chatbot">
 
 </div>
 
@@ -215,11 +215,11 @@ The following screenshots were captured while the application was running locall
 
 #### 4. Principal Feature – Live Course Draft Generation
 
-This is the principal feature of the running app: the Course Planner generates multiple academic plan drafts from the synthetic course catalog and the student's selected limits. The displayed plan shows the credit count, weekly-hours estimate, burnout-risk estimate, prerequisite and conflict checks, individual course explanations, Lock/Reject controls, Undo/Redo history, draft rating, and Accept action. Nothing becomes the student's accepted plan until they press **Accept Plan**.
+This is the principal feature of the running app: the Course Planner generates multiple academic plan drafts from the synthetic course catalog and the student's selected limits. The displayed plan shows the credit count, weekly-hours estimate, burnout-risk estimate, prerequisite and conflict checks, individual course explanations, Lock/Reject controls, Undo/Redo history, draft rating, and Accept action. Nothing becomes the student's accepted plan until they press **Accept**.
 
 <div align="center">
 
-<img src="Screenshot/principal_feature_live.jpg" width="900" alt="Live Course Draft Generation">
+<img src="Screenshot/principal_feature_live.jpg" width="900" height="600" alt="Live Course Draft Generation">
 
 <p><strong>What this screenshot shows:</strong> The system proposes alternative plans under the student's configured limits, while the student retains control through Lock, Reject, Restore, Undo/Redo, draft rating, and explicit acceptance.</p>
 
@@ -231,7 +231,7 @@ The live Dashboard view summarizes scheduled activities, total scheduled hours, 
 
 <div align="center">
 
-<img src="Screenshot/dashboard_live.jpg" width="900" alt="Live Academic Dashboard">
+<img src="Screenshot/dashboard_live.jpg" width="900" height="600" alt="Live Academic Dashboard">
 
 <p><strong>What this screenshot shows:</strong> The dashboard provides a clear overview of workload and scheduling before the student makes or accepts any change.</p>
 
@@ -243,7 +243,7 @@ The live Course Planner view presents the onboarding explanation, planning limit
 
 <div align="center">
 
-<img src="Screenshot/course_planner_live.jpg" width="900" alt="Live Course Planner">
+<img src="Screenshot/course_planner_live.jpg" width="900" height="600" alt="Live Course Planner">
 
 <p><strong>What this screenshot shows:</strong> The planner explains how drafts are created and gives the student visible controls to compare plans and adjust their choices.</p>
 
@@ -255,7 +255,7 @@ The live Academic Assistant view shows the welcome message, quick-reply examples
 
 <div align="center">
 
-<img src="Screenshot/chatbot_live.jpg" width="900" alt="Live Academic Assistant">
+<img src="Screenshot/chatbot_live.jpg" width="900" height="600" alt="Live Academic Assistant">
 
 <p><strong>What this screenshot shows:</strong> The assistant supports planning and explains limits, but it cannot register courses or approve overloads and exceptions. Schedule suggestions remain pending until the student accepts or cancels them.</p>
 
