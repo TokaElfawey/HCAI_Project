@@ -182,84 +182,55 @@ No suggested plan or schedule change is applied without the student's confirmati
 
 ### 3. Screenshots
 
-#### 1. Academic Dashboard
-The main dashboard provides an overview of the Academic Decision Simulator.
+The following screenshots use the same `1200 × 800` source size and the same responsive display size in a uniform two-column grid.
 
-<div align="center">
-
-<img src="Screenshot/dashboard.jpg" width="900" height="600" alt="Academic Dashboard">
-
-</div>
-
-#### 2. Course Planner
-Students can generate academic draft plans and control their choices using Lock, Reject, Undo and Redo.
-
-<div align="center">
-
-<img src="Screenshot/course_planner.jpg" width="900" height="600" alt="Course Planner">
-
-</div>
-
-#### 3. Academic Assistant Chatbot
-The chatbot helps students understand courses, estimate workload and explore academic options while keeping the student in control.
-
-<div align="center">
-
-<img src="Screenshot/chatbot.jpg" width="900" height="600" alt="Academic Assistant Chatbot">
-
-</div>
-
-### Live Running App Screenshots
-
-The following screenshots were captured while the application was running locally with `Dashboard.py`. They show the application state in the browser rather than static mockups.
-
-#### 4. Principal Feature – Live Course Draft Generation
-
-This is the principal feature of the running app: the Course Planner generates multiple academic plan drafts from the synthetic course catalog and the student's selected limits. The displayed plan shows the credit count, weekly-hours estimate, burnout-risk estimate, prerequisite and conflict checks, individual course explanations, Lock/Reject controls, Undo/Redo history, draft rating, and Accept action. Nothing becomes the student's accepted plan until they press **Accept**.
-
-<div align="center">
-
-<img src="Screenshot/principal_feature_live.jpg" width="900" height="600" alt="Live Course Draft Generation">
-
-<p><strong>What this screenshot shows:</strong> The system proposes alternative plans under the student's configured limits, while the student retains control through Lock, Reject, Restore, Undo/Redo, draft rating, and explicit acceptance.</p>
-
-</div>
-
-#### 5. Live Academic Dashboard
-
-The live Dashboard view summarizes scheduled activities, total scheduled hours, available hours, the accepted course plan, activity-entry controls, and the weekly schedule grid.
-
-<div align="center">
-
-<img src="Screenshot/dashboard_live.jpg" width="900" height="600" alt="Live Academic Dashboard">
-
-<p><strong>What this screenshot shows:</strong> The dashboard provides a clear overview of workload and scheduling before the student makes or accepts any change.</p>
-
-</div>
-
-#### 6. Live Course Planner
-
-The live Course Planner view presents the onboarding explanation, planning limits, three draft-plan tabs, prerequisite explanations, and course-level control actions.
-
-<div align="center">
-
-<img src="Screenshot/course_planner_live.jpg" width="900" height="600" alt="Live Course Planner">
-
-<p><strong>What this screenshot shows:</strong> The planner explains how drafts are created and gives the student visible controls to compare plans and adjust their choices.</p>
-
-</div>
-
-#### 7. Live Academic Assistant
-
-The live Academic Assistant view shows the welcome message, quick-reply examples, workload or schedule conversations, and safeguards that keep the student in control.
-
-<div align="center">
-
-<img src="Screenshot/chatbot_live.jpg" width="900" height="600" alt="Live Academic Assistant">
-
-<p><strong>What this screenshot shows:</strong> The assistant supports planning and explains limits, but it cannot register courses or approve overloads and exceptions. Schedule suggestions remain pending until the student accepts or cancels them.</p>
-
-</div>
+<table width="100%">
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>1. Academic Dashboard</strong><br><br>
+<img src="Screenshot/dashboard.jpg" width="100%" height="auto" alt="Academic Dashboard">
+<br><sub>The dashboard provides an overview of the Academic Decision Simulator.</sub>
+</td>
+<td width="50%" align="center" valign="top">
+<strong>2. Course Planner</strong><br><br>
+<img src="Screenshot/course_planner.jpg" width="100%" height="auto" alt="Course Planner">
+<br><sub>Students generate academic draft plans and control choices using Lock, Reject, Undo and Redo.</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>3. Academic Assistant Chatbot</strong><br><br>
+<img src="Screenshot/chatbot.jpg" width="100%" height="auto" alt="Academic Assistant Chatbot">
+<br><sub>The chatbot helps students understand courses, estimate workload and explore academic options while keeping the student in control.</sub>
+</td>
+<td width="50%" align="center" valign="top">
+<strong>4. Principal Feature – Live Course Draft Generation</strong><br><br>
+<img src="Screenshot/principal_feature_live.jpg" width="100%" height="auto" alt="Live Course Draft Generation">
+<br><sub>The principal feature generates multiple academic plan drafts from the catalog and student limits. Lock, Reject, Undo/Redo and explicit acceptance keep the student in control.</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>5. Live Academic Dashboard</strong><br><br>
+<img src="Screenshot/dashboard_live.jpg" width="100%" height="auto" alt="Live Academic Dashboard">
+<br><sub>The live dashboard summarizes scheduled activities, scheduled hours, available hours and the accepted course plan.</sub>
+</td>
+<td width="50%" align="center" valign="top">
+<strong>6. Live Course Planner</strong><br><br>
+<img src="Screenshot/course_planner_live.jpg" width="100%" height="auto" alt="Live Course Planner">
+<br><sub>The live planner presents onboarding, planning limits, draft-plan tabs, prerequisite explanations and course-level controls.</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top">
+<strong>7. Live Academic Assistant</strong><br><br>
+<img src="Screenshot/chatbot_live.jpg" width="100%" height="auto" alt="Live Academic Assistant">
+<br><sub>The live assistant provides planning help and safeguards. Schedule suggestions remain pending until the student accepts or cancels them.</sub>
+</td>
+<td width="50%" align="center" valign="top">
+</td>
+</tr>
+</table>
 
 
 
