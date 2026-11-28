@@ -182,7 +182,7 @@ No suggested plan or schedule change is applied without the student's confirmati
 
 ### 3. Screenshots
 
-The following screenshots use the same `1200 × 800` source size and the same responsive display size in a uniform two-column grid.
+The following screenshots use the same responsive display size in a uniform two-column grid.
 
 <table width="100%">
 <tr>
