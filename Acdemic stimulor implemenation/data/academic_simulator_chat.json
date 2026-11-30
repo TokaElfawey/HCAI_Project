@@ -60,5 +60,31 @@
     "role": "assistant",
     "content": "That's outside what I can help with. **What I can do:** draft course plans from our course catalog, check prerequisites, explain a course, estimate weekly workload, and propose study sessions for your weekly schedule. You accept or cancel every proposal. Would you like to try one of those?",
     "guard": "out_of_scope"
+  },
+  {
+    "role": "user",
+    "content": "Hello, introduce yourself and explain how you can help students."
+  },
+  {
+    "role": "assistant",
+    "content": "I can't reach the AI model right now (no GOOGLE_API_KEY is set), so I can't answer open questions. I can still look up a course (try \"prerequisites of CS301\"), and the Course Planner page works fully. For anything else, please contact a human Academic Advisor.",
+    "guard": "model_unavailable"
+  },
+  {
+    "role": "user",
+    "content": "Hello, introduce yourself and explain how you can help students."
+  },
+  {
+    "role": "assistant",
+    "content": "I can't reach the AI model right now (no GOOGLE_API_KEY is set), so I can't answer open questions. I can still look up a course (try \"prerequisites of CS301\"), and the Course Planner page works fully. For anything else, please contact a human Academic Advisor.",
+    "guard": "model_unavailable"
+  },
+  {
+    "role": "user",
+    "content": "Hello, introduce yourself and explain how you can help students."
+  },
+  {
+    "role": "assistant",
+    "content": "I am an Academic Decision Simulator. I help you organize schedules, prioritize subjects, analyze weekly workloads, and explore scheduling options. \n\nI can draft study sessions around your current schedule—like your Monday Database Revision (15:00–16:00) and Tuesday Algorithms Revision (10:00–12:00). \n\nYou stay in full control: every schedule suggestion stays pending until you press Accept. For credit overloads, special exceptions, or unlisted courses, please consult a human Academic Advisor. \n\nYou can use the Course Planner page to lock, reject, restore, undo, or rate drafts, and adjust display options like high contrast or dyslexia-friendly mode."
   }
 ]
