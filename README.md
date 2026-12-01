@@ -232,7 +232,11 @@ The following screenshots use the same responsive display size in a uniform two-
 </tr>
 </table>
 
+## Limitations
 
+- The generated study schedule is a suggestion and may not always be optimal. Students should review and adjust it according to their needs.
+- The tool does not replace academic advisors or official university decisions.
+- Extracted information may not always be accurate, especially when uploaded documents are unclear or poorly formatted.
 
 ## Team
 
