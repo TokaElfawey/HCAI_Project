@@ -51,7 +51,7 @@ Document analysis: uploaded course material (PDF or images) is read with OCR, it
 
 ### 1. Requirements
 - Python 3.10 or newer (recommended)
-- A Google Gemini API key (optional, see below)
+- A Google Gemini API key (needed only for the AI chat replies, see step 4)
 - Internet access on the first run (OCR and embedding models are downloaded)
 
 ### 2. Install
@@ -79,7 +79,10 @@ GOOGLE_API_KEY=your_key_here
 ```
 Never commit `.env`.
 
-Without a key, the course planner and weekly schedule still work. Only the general Gemini chat replies are unavailable. Uploaded material can still receive a local workload-based schedule proposal.
+**Service and model:** Google Gemini, model `gemini-3.5-flash-lite` (set in `gemini_llm.py`), called through the `google-genai` package.
+**Key needed:** `GOOGLE_API_KEY` (a Google Gemini API key). Put it in a `.env` file as shown in step 4.
+
+Without a key, the course planner and weekly schedule still work, and the rule-based safeguards in `chat_guard.py` still answer (greetings, credit overload, waivers, medical, visa and cheating requests). Only the general Gemini chat replies are unavailable. Uploaded material can still receive a local workload-based schedule proposal.
 
 ### 5. Run
 ```bash
@@ -101,6 +104,18 @@ Open the address Streamlit prints (usually http://localhost:8501).
 8. Open **Rate this draft**, choose "Too heavy" and send. The weekly-hours limit drops by 5 and the drafts are rebuilt.
 
 
+## Tests and accessibility checks
+
+```bash
+# from the "Acdemic stimulor implemenation" folder, after pip install -r requirements.txt
+python -m unittest discover -s tests -v   # 16 tests of the rule-based safeguards, no API key needed
+python contrast.py                         # contrast ratios of the three colour themes (WCAG 2.1)
+```
+
+We also ran our 40-prompt Week 6-7 Test Set against the running app. First run: 27 pass, 10 partial, 3 fail. We fixed the chat prompt and `chat_guard.py` and re-ran the 13 prompts that were not a pass; all now pass. The full table and the fix log are in our team Drive folder.
+
+---
+
 ## Project structure
 
 ```
@@ -113,8 +128,12 @@ HCAI_Project/
     ├── academic_decision_simulator.py  # weekly schedule, chat, AI proposals
     ├── chat_guard.py                   # greeting, quick replies, safeguards, fallback replies
     ├── document_workload_analyzer.py   # OCR + workload estimate for course material
-    ├── gemini_llm.py                   # Gemini API wrapper
+    ├── gemini_llm.py                   # Gemini API wrapper (model name is set here)
     ├── project_theme.py                # colour themes and accessibility styling
+    ├── contrast.py                     # calculates WCAG contrast ratios of the colour themes
+    ├── .env.example                    # shows the name of the key; copy to .env and add your key
+    ├── tests/
+    │   └── test_chat_guard.py          # 16 tests of the rule-based safeguards (same IDs as the Test Set)
     ├── requirements.txt
     ├── data_generation/
     │   └── generate_sucwd.py           # builds the four SUCWD tables (standard library only)
@@ -162,8 +181,9 @@ Files created at run time (not committed): `data/feedback_log.jsonl`, `data/acad
 ### 1. End-to-End Run
 The Academic Decision Simulator runs locally from this repository using Streamlit.
 
-To run the application:
+To run the application (from a fresh clone):
 ```bash
+cd "HCAI_Project/Acdemic stimulor implemenation"
 pip install -r requirements.txt
 streamlit run Dashboard.py
 ```
@@ -232,11 +252,12 @@ The following screenshots use the same responsive display size in a uniform two-
 </tr>
 </table>
 
-## Limitations
+## What the system does not do
 
-- The generated study schedule is a suggestion and may not always be optimal. Students should review and adjust it according to their needs.
-- The tool does not replace academic advisors or official university decisions.
-- Extracted information may not always be accurate, especially when uploaded documents are unclear or poorly formatted.
+- It does **not** register, drop or withdraw courses, and it does **not** approve credit overloads (more than 18 credits) or prerequisite waivers. Those go to a human Academic Advisor. It is a simulator, not an advisor.
+- It does **not** use real university data. All courses, prerequisites and workloads come from our synthetic catalog (120 courses), and it gives no medical, visa or legal advice.
+- The AI chat can still be wrong or unhelpful, and it needs a Gemini key. Prerequisites, limits and schedule overlaps are checked by Python code, not by the AI.
+- The generated study schedule is a suggestion and may not be optimal. Information read from uploaded documents may be inaccurate when the document is unclear or poorly formatted.
 
 ## Team
 
