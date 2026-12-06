@@ -7,6 +7,7 @@ THEMES = {
         "text": "#1F2D3D",
         "muted": "#4A5B6D",
         "border": "#BCD0E3",
+        "control": "#5B6F82",
         "accent": "#2F6690",
         "accent_h": "#255579",
         "tint": "#E6F0F9",
@@ -24,6 +25,7 @@ THEMES = {
         "text": "#2E2A24",
         "muted": "#5B5446",
         "border": "#DACBAA",
+        "control": "#6B5F45",
         "accent": "#2F6690",
         "accent_h": "#255579",
         "tint": "#F4EAD3",
@@ -41,6 +43,7 @@ THEMES = {
         "text": "#111111",
         "muted": "#222222",
         "border": "#111111",
+        "control": "#111111",
         "accent": "#0B3D91",
         "accent_h": "#082C6C",
         "tint": "#FFFFFF",
@@ -58,6 +61,7 @@ def apply_project_theme():
         theme_name = st.radio("Colors", list(THEMES), key="academic_theme", horizontal=True)
         text_size = st.radio("Text size", ["Normal", "Large", "Extra large"], key="academic_text_size", horizontal=True)
         dyslexia_mode = st.checkbox("Easy-to-read font and spacing", key="academic_dyslexia_mode")
+        st.caption("Keyboard: press Tab to move between controls, Shift+Tab to go back, Enter or Space to press a button. The control you are on has a thick blue outline.")
     palette = THEMES[theme_name]
     font_size = {"Normal": 18, "Large": 21, "Extra large": 24}[text_size]
     font_family = "'Lexend', 'Verdana', sans-serif" if dyslexia_mode else "'Atkinson Hyperlegible', 'Segoe UI', 'Verdana', sans-serif"
@@ -73,6 +77,7 @@ def apply_project_theme():
         --text: __text__;
         --muted: __muted__;
         --border: __border__;
+        --control: __control__;
         --accent: __accent__;
         --accent-hover: __accent_h__;
         --tint: __tint__;
@@ -130,7 +135,7 @@ def apply_project_theme():
         box-shadow: none;
         background: var(--tint);
         color: var(--text);
-        border: var(--border-width) solid var(--border);
+        border: var(--border-width) solid var(--control);
         transition: background 0.15s ease, border-color 0.15s ease;
     }
     .stApp button[data-testid^="stBaseButton"] *,
@@ -186,12 +191,12 @@ def apply_project_theme():
     .stApp [data-baseweb="base-input"] {
         background: var(--surface) !important;
         border-radius: 14px !important;
-        border: var(--border-width) solid var(--border) !important;
+        border: var(--border-width) solid var(--control) !important;
     }
     .stApp [data-baseweb="select"] > div {
         background: var(--surface);
         border-radius: 14px;
-        border: var(--border-width) solid var(--border);
+        border: var(--border-width) solid var(--control);
         min-height: 46px;
     }
     .stApp [data-baseweb="select"] * { color: var(--text); font-size: 0.95rem; }
@@ -259,6 +264,51 @@ def apply_project_theme():
     }
     .stApp [data-testid="stExpander"] summary:hover { background: var(--tint); }
     .stApp [data-testid="stAlert"] { border-radius: 14px; }
+    /* ---- Accessibility pass (Weeks 8-9) ---- */
+    /* Chat input bar: always light, never a dark strip (was dark under a dark OS/browser theme). */
+    .stApp [data-testid="stBottom"],
+    .stApp [data-testid="stBottom"] > div,
+    .stApp [data-testid="stBottomBlockContainer"] { background: var(--app-bg) !important; }
+    .stApp [data-testid="stChatInput"],
+    .stApp [data-testid="stChatInput"] > div {
+        background: var(--surface) !important;
+        border-color: var(--control) !important;
+        border-radius: 14px;
+    }
+    .stApp [data-testid="stChatInput"] textarea {
+        color: var(--text) !important;
+        -webkit-text-fill-color: var(--text) !important;
+        background: var(--surface) !important;
+    }
+    .stApp [data-testid="stChatInput"] button { background: var(--accent) !important; color: #FFFFFF !important; }
+    .stApp [data-testid="stChatInput"] button:disabled { background: var(--muted) !important; opacity: 1 !important; }
+    .stApp [data-testid="stChatInput"] button svg { fill: #FFFFFF !important; color: #FFFFFF !important; }
+    /* Say who is speaking in words, so the meaning does not depend on colour (greyscale, screen readers). */
+    .stApp [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) [data-testid="stChatMessageContent"]::before {
+        content: "You said:"; display: block; font-weight: 700; font-size: 0.9rem; color: var(--text);
+    }
+    .stApp [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) [data-testid="stChatMessageContent"]::before {
+        content: "Assistant said:"; display: block; font-weight: 700; font-size: 0.9rem; color: var(--text);
+    }
+    /* Keyboard focus: thick outline also inside tabs, segmented controls, expanders and chat input. */
+    .stApp button:focus-visible,
+    .stApp summary:focus-visible,
+    .stApp [role="tab"]:focus-visible,
+    .stApp [data-baseweb="select"]:focus-within,
+    .stApp [data-testid="stChatInput"]:focus-within {
+        outline: 3px solid var(--focus) !important;
+        outline-offset: 2px !important;
+    }
+    /* Zoom to 200% and Extra large text: let columns wrap, break long words, scroll wide tables. */
+    .stApp [data-testid="stHorizontalBlock"] { flex-wrap: wrap !important; gap: 0.75rem; }
+    .stApp [data-testid="stColumn"] { min-width: min(100%, 160px) !important; }
+    .stApp, .stApp p, .stApp li, .stApp h1, .stApp h2, .stApp h3, .stApp label { overflow-wrap: break-word; }
+    .stApp [data-testid="stDataFrame"], .stApp [data-testid="stTable"] { max-width: 100%; overflow-x: auto; }
+    .stApp img { max-width: 100%; height: auto; }
+    @media (max-width: 700px) {
+        .stApp h1 { font-size: 1.6rem; }
+        .stApp button[data-testid^="stBaseButton"], .stApp button[kind] { width: 100%; }
+    }
     @media (prefers-reduced-motion: reduce) {
         * { transition: none !important; animation: none !important; }
     }
