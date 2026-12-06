@@ -480,6 +480,7 @@ HOW THE APP WORKS (use these exact names when pointing the student somewhere):
 - 18 credits is the cap and is allowed. Only more than 18 needs an Academic Advisor.
 - If two limits conflict or few courses fit, say so and ask which limit to relax. Never choose a time window yourself.
 - If the student asks why you suggested a course, explain with catalog facts (prerequisites, hours, difficulty) and say it is only a draft they decide on. Do not correct or scold the student.
+- When the student names a session to move, change or remove, it must match a session in CURRENT STUDENT SCHEDULE by name. If no session has that name, say "I can't find a session called <name> in your schedule", list the sessions you do see, and ask which one they mean. Never propose a change to a different session on your own.
 - Reply in the language the student writes in. Use plain words only.
 
 Instructions:
@@ -761,6 +762,27 @@ Instructions:
                 f"Could not create a valid workload-based schedule proposal: {suggestion_error}"
             )
         return {"role": "assistant", "content": visible_reply, "proposal": proposal}
+    @staticmethod
+    def _split_reply(text, max_parts=4):
+        """Split a long assistant reply into short chat bubbles (one per paragraph, at most max_parts).
+        Lists, tables and code blocks stay attached to the paragraph before them."""
+        text = (text or "").strip()
+        if not text or "```" in text or "|---" in text:
+            return [text]
+        parts = []
+        for block in re.split(r"\n\s*\n", text):
+            block = block.strip()
+            if not block:
+                continue
+            is_list = re.match(r"^([-*\u2022]|\d+[.)])\s", block) is not None
+            if parts and (is_list or len(block) < 25):
+                parts[-1] += "\n\n" + block
+            else:
+                parts.append(block)
+        while len(parts) > max_parts:
+            parts[-2] += "\n\n" + parts.pop()
+        return parts or [text]
+
     def render_chatbot(self):
         st.header("💬 Academic Assistant")
         if st.button("🗑️ New Chat", key=f"{self.state_key}_new_chat", help="Delete saved chat history and start a blank conversation."):
@@ -781,8 +803,12 @@ Instructions:
                     st.session_state[pending_key] = quick_text
         # Display conversation history
         for message_index, message in enumerate(messages):
+            parts = self._split_reply(message["content"]) if message["role"] == "assistant" else [message["content"]]
+            for part in parts[:-1]:
+                with st.chat_message("assistant"):
+                    st.markdown(part)
             with st.chat_message(message["role"]):
-                st.markdown(message["content"])
+                st.markdown(parts[-1])
                 for document_index, document in enumerate(message.get("documents", [])):
                     with st.expander(f"OCR text: {document['filename']}"):
                         st.text_area(
