@@ -1,1 +1,4 @@
 .env
+data/academic_simulator_chat.json
+data/academic_simulator_schedule.json
+data/feedback_log.jsonl
