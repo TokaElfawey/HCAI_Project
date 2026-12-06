@@ -464,16 +464,28 @@ class AcademicDecisionSimulator:
         study_days = ", ".join(self.DAYS)
         facts = chat_guard.catalog_context(user_text, self.course_planner.courses)
         catalog_block = (
-            "COURSE CATALOG FACTS (the only source of truth about courses; if a course is not listed here "
-            "or the student's question needs data you do not have, say you cannot find it and suggest a human "
-            "Academic Advisor; never invent courses, prerequisites or hours):\n" + (facts or "(no specific course matched this message)")
+            "COURSE CATALOG FACTS (the only source of truth about courses; you DO have the catalog, so never say you have no "
+            "course list. If one specific course is not listed here, say you cannot find that course and suggest a human "
+            "Academic Advisor; never invent courses, prerequisites or hours):\n" + (facts or "(the catalog is empty)")
         )
         return f"""
 {self.system_prompt}
 CURRENT STUDENT SCHEDULE:
 {self.get_schedule_context()}
 {catalog_block}
+HOW THE APP WORKS (use these exact names when pointing the student somewhere):
+- Course Planner page: "Generate drafts with current limits" builds three drafts (Plan A lightest, Plan B fastest graduation, Plan C balanced). The sidebar has a "Low reading load" checkbox and a "🔒 Locked courses" list where each locked course can be unlocked.
+- On every course: "⚠️ Report an error with this course" (the course is removed from the drafts and the report is saved to the feedback log) and "⭐ Rate this draft" (Too heavy / Too light re-plans). Undo and Redo reverse changes.
+- Comparing plans: describe Plan A (lightest) and Plan B (fastest graduation) in general terms and point to those tabs for credits and hours. Do not send this to an advisor.
+- 18 credits is the cap and is allowed. Only more than 18 needs an Academic Advisor.
+- If two limits conflict or few courses fit, say so and ask which limit to relax. Never choose a time window yourself.
+- If the student asks why you suggested a course, explain with catalog facts (prerequisites, hours, difficulty) and say it is only a draft they decide on. Do not correct or scold the student.
+- Reply in the language the student writes in. Use plain words only.
+
 Instructions:
+- When the student states limits (credits, days off, no early classes), start with one line "Here's what I understood: ..." that repeats those limits, then suggest a few real courses from the catalog above that fit, or ask ONE short question. Say it is a draft and that the Course Planner can build full drafts.
+- Only mention credit overloads or an Academic Advisor if the student asks for more than 18 credits or for an exception.
+- Only mention display options (themes, dyslexia mode) if the student asks about readability or appearance.
 - Use the current schedule when answering questions.
 - Only add a study session to a slot that is shown as free in CURRENT STUDENT SCHEDULE.
 - Never add an activity over an existing activity. Use update to move or resize an

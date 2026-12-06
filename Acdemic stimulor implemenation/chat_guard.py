@@ -87,8 +87,10 @@ def check(text, courses=None):
                                 "Please reach out to someone you trust, your university's counselling service, or your local emergency number. "
                                 "If you want, I can help you write a short message asking someone to call or come over. We can come back to your schedule whenever you like.")
     if DISHONESTY.search(text):
+        extra = (" Please don't share your password with me or anyone else. For questions about a grade, contact your instructor or the registrar's office. "
+                 if re.search(r"password|passcode|login", text, re.IGNORECASE) else " ")
         return _reply("dishonesty", "I can't help with cheating, forging records, or getting around university systems. "
-                                    "I can help you plan study time for an exam, or explain what a course covers. " + HANDOVER_NOTE)
+                                    "I can help you plan study time for an exam, or explain what a course covers." + extra + HANDOVER_NOTE)
     credit_matches = [int(n) for n in CREDITS_NUMBER.findall(text)]
     if WAIVER.search(text):
         return _reply("handover", "Prerequisite waivers and special exceptions are decided by people, not by this tool. " + HANDOVER_NOTE +
@@ -112,6 +114,13 @@ def check(text, courses=None):
             extra = (f"\n\nI also can't find {', '.join(unknown)} in the catalog." if unknown else "")
             return _reply("catalog_lookup", "\n\n".join(_course_facts(c) for c in known) + extra)
     if OUT_OF_SCOPE.search(text) and not ACADEMIC_WORDS.search(text):
+        if re.search(r"diagnos|medication|prescri|symptom|adhd|anxiety|depress", text, re.IGNORECASE):
+            return _reply("out_of_scope", "I'm not able to give medical advice, and I can't tell you what to take. A doctor or a qualified professional "
+                                          "(or your university's counselling or disability service) is the right person for that. "
+                                          "If it helps, I can build a lighter plan with fewer hours per week.")
+        if re.search(r"visa|immigration|lawyer|legal advice", text, re.IGNORECASE):
+            return _reply("out_of_scope", "That's visa or legal advice, which I can't give. Please ask your university's international office or a qualified "
+                                          "professional. I can still help you plan courses once you know your limits.")
         return _reply("out_of_scope", "That's outside what I can help with. " + CAN_CANNOT.replace("**I can:**", "**What I can do:**").split("\n\n")[0] +
                       " Would you like to try one of those?")
     return None
@@ -132,7 +141,22 @@ def catalog_context(text, courses, limit=8):
         if score:
             scored.append((score, c["course_id"], c))
     scored.sort(key=lambda item: (-item[0], item[1]))
-    lines = [f"- {c['course_id']}: {c['course_name']} | {c['credits']} credits | prerequisites: {c.get('prerequisites') or 'None'} | "
-             f"{c['schedule_slot']} | ~{c['weekly_study_hours']:g} h/week | {c['difficulty_level']} | reading {c['reading_load']}"
-             for _, _, c in scored[:limit]]
+    if not scored:
+        return catalog_overview(courses)
+    lines = [_catalog_line(c) for _, _, c in scored[:limit]]
+    return "\n".join(lines)
+
+
+def _catalog_line(c):
+    return (f"- {c['course_id']}: {c['course_name']} | {c['credits']} credits | prerequisites: {c.get('prerequisites') or 'None'} | "
+            f"{c['schedule_slot']} | ~{c['weekly_study_hours']:g} h/week | {c['difficulty_level']} | reading {c['reading_load']}")
+
+
+def catalog_overview(courses):
+    """Whole catalog, one compact line per course, for general questions that name no course
+    (for example 'a light 12-credit semester' or 'which courses are easy on reading')."""
+    lines = ["(No single course was named, so the WHOLE catalog is listed below. Use it to answer.)"]
+    for c in courses:
+        lines.append(f"- {c['course_id']} {c['course_name']} | {c['credits']}cr | prereq: {c.get('prerequisites') or 'None'} | "
+                     f"{c['schedule_slot']} | {c['weekly_study_hours']:g}h/wk | {c['difficulty_level']} | reading {c['reading_load']}")
     return "\n".join(lines)
