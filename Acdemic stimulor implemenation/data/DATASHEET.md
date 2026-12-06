@@ -22,3 +22,5 @@ Regenerate (same seed gives identical files): `python data_generation/generate_s
 ## Limits
 Hours and outcomes are generated from simple rules, so burnout risk shows the *shape* of the idea, not real student behaviour.
 Do not use it for real advising or for claims about real students.
+
+
